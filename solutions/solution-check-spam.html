@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <body>
+    <p>Перед скриптом...</p>
+    <script>
+      'use strict';
+
+      function checkSpam(str) {
+        str = str.toLowerCase();
+        if (str.includes('viagra') || str.includes('xxx')) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+    </script>
+    <p>...После скрипта.</p>
+  </body>
+</html>
