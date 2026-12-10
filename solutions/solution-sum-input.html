@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <body>
+    <p>Перед скриптом...</p>
+    <script>
+      'use strict';
+
+      function sumInput() {
+        let arr = [];
+        while (true) {
+          let x = prompt('Введите число x');
+          if (x == null || x === '' || !isFinite(x)) break;
+          arr.push(+x);
+        }
+
+        let sum = 0;
+        for (let x of arr) {
+          sum += x;
+        }
+
+        return sum;
+      }
+      alert(sumInput());
+    </script>
+    <p>...После скрипта.</p>
+  </body>
+</html>
