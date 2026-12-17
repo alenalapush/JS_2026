@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+  <body>
+    <p>Перед скриптом...</p>
+    <script>
+      'use strict';
+
+      function groupById(arr) {
+        return arr.reduce((obj, value) => {
+          obj[value.id] = value;
+          return obj;
+        }, {});
+      }
+    </script>
+    <p>...После скрипта.</p>
+  </body>
+</html>
