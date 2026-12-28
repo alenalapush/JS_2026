@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <body>
+    <p>Перед скриптом...</p>
+    <script>
+      'use strict';
+
+      let arr = ['nap', 'teachers', 'cheaters', 'PAN', 'ear', 'era', 'hectares'];
+      function aclean(arr) {
+        let arr2 = new Set();
+        let result = [];
+
+        for (let x of arr) {
+          let y = x.toLowerCase().split('').sort().join('');
+
+          if (!arr2.has(y)) {
+            arr2.add(y);
+            result.push(x);
+          }
+        }
+        return result;
+      }
+    </script>
+    <p>...После скрипта.</p>
+  </body>
+</html>
