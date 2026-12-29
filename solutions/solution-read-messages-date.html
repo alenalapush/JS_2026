@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <body>
+    <p>Перед скриптом...</p>
+    <script>
+      'use strict';
+
+      let messages = [
+        { text: 'Hello', from: 'John' },
+        { text: 'How goes?', from: 'John' },
+        { text: 'See you soon', from: 'Alice' },
+      ];
+
+      let howRead = new WeakMap();
+
+      howRead.set(messages[0], new Date());
+      howRead.set(messages[1], new Date());
+      howRead.set(messages[2], new Date());
+
+      alert(howRead.get(messages[0]));
+      alert(howRead.get(messages[1]));
+      alert(howRead.get(messages[2]));
+
+      messages.shift();
+    </script>
+    <p>...После скрипта.</p>
+  </body>
+</html>
