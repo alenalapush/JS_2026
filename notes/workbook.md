@@ -1097,3 +1097,33 @@ _WeakSet_ — как Set, но:
 let visitedSet = new WeakSet();
 visitedSet.add(john);
 visitedSet.has(john); // true
+
+---
+
+**Object.keys, values, entries**
+
+Для простых объектов:
+
+- `Object.keys(obj)` — массив ключей;
+- `Object.values(obj)` — массив значений;
+- `Object.entries(obj)` — массив пар `[ключ, значение]`.
+
+let user = { name: 'John', age: 30 };
+Object.keys(user); // ['name', 'age']
+Object.values(user); // ['John', 30]
+Object.entries(user); // [['name', 'John'], ['age', 30]]
+
+Отличия от `Map`/`Set`/`Array`:
+
+- вызов `Object.keys(obj)`, а не `obj.keys()`;
+- возвращают настоящий массив (у Map/Set/Array — итерируемые объекты).
+
+Символьные свойства игнорируются (как и в `for..in`).
+Все ключи, включая символы: `Reflect.ownKeys(obj)`; только символы:
+`Object.getOwnPropertySymbols(obj)`.
+
+**Трансформация объекта** — через массив пар:
+let double = Object.fromEntries(
+Object.entries(prices).map(([key, value]) => [key, value * 2]),
+);
+`Object.keys(obj).length` — количество свойств объекта.
