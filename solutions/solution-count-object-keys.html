@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <body>
+    <p>Перед скриптом...</p>
+    <script>
+      'use strict';
+
+      let user = {
+        name: 'John',
+        age: 30,
+      };
+
+      function count(user) {
+        return Object.keys(user).length;
+      }
+
+      alert(count(user));
+    </script>
+    <p>...После скрипта.</p>
+  </body>
+</html>
