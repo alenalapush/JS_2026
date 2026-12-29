@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <body>
+    <p>Перед скриптом...</p>
+    <script>
+      'use strict';
+
+      let messages = [
+        { text: 'Hello', from: 'John' },
+        { text: 'How goes?', from: 'John' },
+        { text: 'See you soon', from: 'Alice' },
+      ];
+
+      let ansver = new WeakSet();
+
+      ansver.add(messages[0]);
+      ansver.add(messages[1]);
+      ansver.add(messages[2]);
+
+      alert(ansver.has(messages[0]));
+      alert(ansver.has(messages[1]));
+      alert(ansver.has(messages[2]));
+
+      messages.shift();
+    </script>
+    <p>...После скрипта.</p>
+  </body>
+</html>
