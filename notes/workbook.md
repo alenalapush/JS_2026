@@ -1127,3 +1127,47 @@ let double = Object.fromEntries(
 Object.entries(prices).map(([key, value]) => [key, value * 2]),
 );
 `Object.keys(obj).length` — количество свойств объекта.
+
+---
+
+**Деструктурирующее присваивание**
+
+Позволяет «распаковать» массив или объект в переменные. Правая часть при этом
+не изменяется.
+
+_Массив:_
+
+let arr = ['Ilya', 'Kantor'];
+let [firstName, surname] = arr;
+let [a, , c] = [1, 2, 3]; // пропуск второго элемента через запятую
+let [name1, name2, ...rest] = [1, 2, 3, 4]; // rest = [3, 4]
+let [name = 'Guest', surname = 'Anonymous'] = ['Julius']; // значения по умолчанию
+
+Работает с любым итерируемым объектом (строкой, `Set`, `Map`), а слева может
+быть не только переменная, но и свойство объекта. Удобно в цикле:
+`for (let [key, value] of Object.entries(user)) { ... }`.
+
+Обмен значений: `[guest, admin] = [admin, guest];`.
+
+_Объект:_
+
+let options = { title: 'Menu', width: 100, height: 200 };
+let { title, width: w, height = 50 } = options; // width → w, height по умолчанию
+let { title: t, ...rest } = options; // остальные свойства в rest-объект
+
+Порядок свойств в шаблоне не важен. Значения по умолчанию вычисляются, только
+если свойства нет.
+
+Если переменные объявлены заранее, присваивание-деструктуризацию нужно
+обернуть в круглые скобки: `({ title, width } = options);` — иначе `{...}`
+воспринимается как блок кода.
+
+_Вложенная деструктуризация_ — шаблон слева повторяет структуру данных:
+
+let { size: { width, height }, items: [item1, item2], title = 'Menu' } = options;
+
+_Параметры функции:_
+function showMenu({ title = 'Untitled', width = 100, height = 200 } = {}) { ... }
+showMenu(); // все значения по умолчанию (благодаря `= {}`)
+showMenu({}); // тоже все по умолчанию
+// без `= {}` вызов showMenu() без аргумента был бы ошибкой
